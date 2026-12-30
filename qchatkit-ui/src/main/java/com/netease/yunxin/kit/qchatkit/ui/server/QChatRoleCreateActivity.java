@@ -16,6 +16,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import com.netease.yunxin.kit.qchatkit.repo.model.QChatServerRoleMemberInfo;
@@ -60,7 +61,7 @@ public class QChatRoleCreateActivity extends QChatServerCommonBaseActivity {
         .setTitle(R.string.qchat_create_new_role_group)
         .setActionText(R.string.qchat_create)
         .setActionEnable(false)
-        .setActionTextColor(getResources().getColor(R.color.color_337eff))
+        .setActionTextColor(ContextCompat.getColor(this, R.color.color_337eff))
         .setActionListener(
             v ->
                 QChatUtils.isConnectedToastAndRun(

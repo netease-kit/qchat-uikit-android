@@ -24,9 +24,11 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.netease.nimlib.sdk.qchat.result.QChatUpdateServerMemberInfoResult;
 import com.netease.yunxin.kit.common.ui.activities.adapter.CommonMoreAdapter;
 import com.netease.yunxin.kit.common.ui.activities.viewholder.BaseMoreViewHolder;
 import com.netease.yunxin.kit.common.ui.dialog.ChoiceListener;
@@ -89,7 +91,7 @@ public class QChatServerMemberInfoActivity extends QChatServerCommonBaseActivity
         .title
         .setOnBackIconClickListener(v -> onBackPressed())
         .setActionText(R.string.qchat_edit)
-        .setActionTextColor(getResources().getColor(R.color.color_337eff))
+        .setActionTextColor(ContextCompat.getColor(this, R.color.color_337eff))
         .setTitle(nickname)
         .setActionListener(
             v -> {
@@ -165,9 +167,9 @@ public class QChatServerMemberInfoActivity extends QChatServerCommonBaseActivity
           member.getServerId(),
           member.getAccId(),
           nick,
-          new QChatCallback<Void>(getApplicationContext()) {
+          new QChatCallback<QChatUpdateServerMemberInfoResult>(getApplicationContext()) {
             @Override
-            public void onSuccess(@Nullable Void param) {
+            public void onSuccess(@Nullable QChatUpdateServerMemberInfoResult param) {
               super.onSuccess(param);
               finishWithResult(false);
             }
@@ -302,7 +304,8 @@ public class QChatServerMemberInfoActivity extends QChatServerCommonBaseActivity
           private final Paint paint = new Paint();
 
           {
-            paint.setColor(getResources().getColor(R.color.color_f5f8fc));
+            paint.setColor(
+                ContextCompat.getColor(QChatServerMemberInfoActivity.this, R.color.color_f5f8fc));
           }
 
           @Override

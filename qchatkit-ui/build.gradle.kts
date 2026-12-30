@@ -18,7 +18,7 @@ android {
         minSdk = 21
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
-        buildConfigField("String", "versionName", "\"9.4.1\"")
+        buildConfigField("String", "versionName", "\"10.1.0\"")
     }
 
     buildTypes {
@@ -42,7 +42,7 @@ android {
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
     api(project(":qchatkit"))
-    api("com.netease.yunxin.kit.common:common-ui:1.7.0")
+    api("com.netease.yunxin.kit.common:common-ui:1.12.0")
     api("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.21")
     implementation("androidx.appcompat:appcompat:1.4.2") 
     implementation("com.google.android.material:material:1.5.0") 

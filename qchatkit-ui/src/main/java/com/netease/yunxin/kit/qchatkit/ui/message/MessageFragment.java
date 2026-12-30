@@ -406,6 +406,12 @@ public class MessageFragment extends BaseFragment {
   }
 
   @Override
+  public void onResume() {
+    super.onResume();
+    NetworkUtils.refreshNetworkStatus();
+  }
+
+  @Override
   public void onDestroyView() {
     super.onDestroyView();
     NetworkUtils.unregisterNetworkStatusChangedListener(networkStateListener);
@@ -786,7 +792,7 @@ public class MessageFragment extends BaseFragment {
         .setTitleStr(getString(R.string.qchat_message_action_recall))
         .setContentStr(getString(R.string.qchat_message_action_revoke_this_message))
         .setPositiveStr(getString(R.string.qchat_message_positive_recall))
-        .setNegativeStr(getString(R.string.qchat_cancel))
+        .setNegativeStr(getString(R.string.cancel))
         .setConfirmListener(
             new ChoiceListener() {
               @Override
@@ -808,7 +814,7 @@ public class MessageFragment extends BaseFragment {
         .setTitleStr(getString(R.string.qchat_message_action_delete))
         .setContentStr(getString(R.string.qchat_message_action_delete_this_message))
         .setPositiveStr(getString(R.string.qchat_message_action_delete))
-        .setNegativeStr(getString(R.string.qchat_cancel))
+        .setNegativeStr(getString(R.string.cancel))
         .setConfirmListener(
             new ChoiceListener() {
               @Override
@@ -883,6 +889,10 @@ public class MessageFragment extends BaseFragment {
 
           @Override
           public void onSuccess(Integer param) {
+            if (!isAdded() || getContext() == null) {
+              // 拍照期间页面已 detach，避免 requireActivity 抛异常
+              return;
+            }
             if (param == 0) {
               File file = FileUtils.getTempFile(requireActivity(), null);
               Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);

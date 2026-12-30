@@ -54,7 +54,7 @@ public class FileUtils {
       try {
         ALog.e(TAG, "createNewFile result is " + file.createNewFile());
       } catch (IOException e) {
-        e.printStackTrace();
+        ALog.e(TAG, "exception", e);
       }
     }
     return file;
@@ -77,9 +77,9 @@ public class FileUtils {
       }
 
     } catch (FileNotFoundException e) {
-      e.printStackTrace();
+      ALog.e(TAG, "exception", e);
     } catch (IOException e) {
-      e.printStackTrace();
+      ALog.e(TAG, "exception", e);
     } finally {
       try {
         if (fcin != null) {
@@ -89,7 +89,7 @@ public class FileUtils {
           fcout.close();
         }
       } catch (IOException e) {
-        e.printStackTrace();
+        ALog.e(TAG, "exception", e);
       }
     }
   }

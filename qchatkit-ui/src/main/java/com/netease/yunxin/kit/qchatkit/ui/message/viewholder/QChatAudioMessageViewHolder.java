@@ -17,6 +17,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.RelativeLayout;
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import com.netease.nimlib.sdk.msg.attachment.AudioAttachment;
 import com.netease.yunxin.kit.common.utils.SizeUtils;
 import com.netease.yunxin.kit.corekit.im2.audioplayer.Playable;
@@ -218,7 +219,7 @@ public class QChatAudioMessageViewHolder extends QChatBaseMessageViewHolder {
       containerLp.setMargins(0, 0, 0, 0);
       audioBinding.container.setLayoutParams(containerLp);
       audioBinding.container.setBackgroundColor(
-          getParent().getContext().getResources().getColor(R.color.color_transparent));
+          ContextCompat.getColor(getParent().getContext(), R.color.color_transparent));
     }
   }
 

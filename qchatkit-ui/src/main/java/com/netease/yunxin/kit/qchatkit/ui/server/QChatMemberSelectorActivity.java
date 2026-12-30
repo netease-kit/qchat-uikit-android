@@ -14,6 +14,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import com.netease.yunxin.kit.common.ui.utils.AvatarColor;
 import com.netease.yunxin.kit.common.utils.NetworkUtils;
@@ -81,7 +82,7 @@ public class QChatMemberSelectorActivity extends QChatChannelBaseActivity {
         .title
         .setTitle(R.string.qchat_select)
         .setOnBackIconClickListener(v -> onBackPressed())
-        .setActionTextColor(getResources().getColor(R.color.color_337eff))
+        .setActionTextColor(ContextCompat.getColor(this, R.color.color_337eff))
         .setActionText(R.string.qchat_sure)
         .setActionListener(v -> selectedAndBack());
     LinearLayoutManager selectorLayoutManager =

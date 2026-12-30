@@ -206,6 +206,12 @@ public class QChatChannelListFragment extends BaseFragment {
         });
   }
 
+  @Override
+  public void onResume() {
+    super.onResume();
+    NetworkUtils.refreshNetworkStatus();
+  }
+
   public void updateData(QChatServerInfo serverInfo, Map<Long, QChatUnreadInfoItem> unReadInfo) {
     if (serverInfo == null) {
       ALog.e(TAG, "updateData:serverInfo is null");

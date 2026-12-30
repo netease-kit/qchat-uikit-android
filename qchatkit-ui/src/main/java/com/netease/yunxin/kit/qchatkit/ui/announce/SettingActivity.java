@@ -280,7 +280,8 @@ public class SettingActivity extends BaseActivity {
     // 监听公告频道信息通知
     viewModel
         .getServerLiveData()
-        .observeForever(
+        .observe(
+            this,
             fetchResult -> {
               if (fetchResult.getLoadStatus() == LoadStatus.Success) {
                 serverInfo = fetchResult.getData();
@@ -293,7 +294,8 @@ public class SettingActivity extends BaseActivity {
     // 监听公告频道管理员身份组信息通知
     viewModel
         .getRoleLiveData()
-        .observeForever(
+        .observe(
+            this,
             fetchResult -> {
               if (fetchResult != null && fetchResult.getData() != null) {
                 roleInfoList = fetchResult.getData();
@@ -303,7 +305,8 @@ public class SettingActivity extends BaseActivity {
     // 监听公告频道信息变更通知
     viewModel
         .getUpdateServerLiveData()
-        .observeForever(
+        .observe(
+            this,
             fetchResult -> {
               // 解散或者退出服务
               if (fetchResult != null && fetchResult.getType() == FetchResult.FetchType.Remove) {
@@ -343,7 +346,8 @@ public class SettingActivity extends BaseActivity {
     // 监听管理员权限变化通知
     viewModel
         .getAuthLiveData()
-        .observeForever(
+        .observe(
+            this,
             result -> {
               if (result != null && result.getData() != null) {
                 authMap = result.getData();

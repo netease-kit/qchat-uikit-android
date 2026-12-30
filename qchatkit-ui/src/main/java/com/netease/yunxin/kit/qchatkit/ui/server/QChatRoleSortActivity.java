@@ -14,6 +14,7 @@ import android.view.View;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -65,7 +66,7 @@ public class QChatRoleSortActivity extends QChatServerCommonBaseActivity {
         .setTitle(R.string.qchat_role_sort)
         .setLeftText(R.string.qchat_cancel)
         .setActionText(R.string.qchat_save)
-        .setActionTextColor(getResources().getColor(R.color.color_337eff))
+        .setActionTextColor(ContextCompat.getColor(this, R.color.color_337eff))
         .setActionEnable(false)
         .setActionListener(
             v -> {

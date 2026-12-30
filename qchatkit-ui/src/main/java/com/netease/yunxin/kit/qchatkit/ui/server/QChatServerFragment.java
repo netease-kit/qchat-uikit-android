@@ -368,6 +368,10 @@ public class QChatServerFragment extends BaseFragment {
         new FetchCallback<List<QChatServerMemberInfo>>() {
           @Override
           public void onSuccess(@Nullable List<QChatServerMemberInfo> param) {
+            if (!isAdded() || getContext() == null) {
+              // 请求返回时页面可能已销毁
+              return;
+            }
             if (param != null && !param.isEmpty()) { // 用户已经正式加入社区
               viewBinding.viewQChatVisitor.setVisibility(View.GONE);
               if (serverInfo.getAnnouncementInfo() != null
@@ -431,7 +435,7 @@ public class QChatServerFragment extends BaseFragment {
                 Toast.LENGTH_SHORT)
             .show();
       } else {
-        Toast.makeText(getContext(), getString(R.string.qchat_network_error_tip), Toast.LENGTH_SHORT)
+        Toast.makeText(getContext(), getString(R.string.common_network_error), Toast.LENGTH_SHORT)
             .show();
       }
       if (loadMoreRecyclerViewDecorator != null) {

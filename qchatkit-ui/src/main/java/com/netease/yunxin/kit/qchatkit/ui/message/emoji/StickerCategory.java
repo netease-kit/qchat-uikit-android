@@ -6,6 +6,7 @@ package com.netease.yunxin.kit.qchatkit.ui.message.emoji;
 
 import android.content.Context;
 import android.content.res.AssetManager;
+import com.netease.yunxin.kit.alog.ALog;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Serializable;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StickerCategory implements Serializable {
+  private static final String TAG = "StickerCategory";
   private static final long serialVersionUID = -81692490861539040L;
 
   private String name;
@@ -95,7 +97,7 @@ public class StickerCategory implements Serializable {
         // for future
       }
     } catch (IOException e) {
-      e.printStackTrace();
+      ALog.e(TAG, "exception", e);
     }
 
     return null;
@@ -110,7 +112,7 @@ public class StickerCategory implements Serializable {
         stickers.add(new StickerItem(name, file));
       }
     } catch (IOException e) {
-      e.printStackTrace();
+      ALog.e(TAG, "exception", e);
     }
 
     this.stickers = stickers;

@@ -8,12 +8,14 @@ import android.util.SparseArray;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import com.netease.yunxin.kit.alog.ALog;
 import com.netease.yunxin.kit.qchatkit.ui.model.QChatBaseBean;
 import java.util.ArrayList;
 import java.util.List;
 
 public class CommonRecyclerViewAdapter
     extends RecyclerView.Adapter<CommonViewHolder<QChatBaseBean>> {
+  private static final String TAG = "CommonRecyclerViewAdapter";
 
   private final List<QChatBaseBean> dataList = new ArrayList<>();
   private final SparseArray<Class<CommonViewHolder<QChatBaseBean>>> viewHolderArray =
@@ -99,7 +101,7 @@ public class CommonRecyclerViewAdapter
             (CommonViewHolder<QChatBaseBean>)
                 clazz.getConstructor(ViewGroup.class, int.class).newInstance(parent, viewType);
       } catch (Exception e) {
-        e.printStackTrace();
+        ALog.e(TAG, "exception", e);
       }
     }
     assert viewHolder != null;

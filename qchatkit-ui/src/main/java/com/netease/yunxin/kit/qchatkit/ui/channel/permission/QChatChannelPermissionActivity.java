@@ -10,6 +10,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.netease.yunxin.kit.alog.ALog;
 import com.netease.yunxin.kit.common.ui.dialog.ChoiceListener;
@@ -174,7 +175,7 @@ public class QChatChannelPermissionActivity extends CommonListActivity {
     super.initView();
     viewBinding.commonActTitleView.setActionText(R.string.qchat_edit);
     viewBinding.commonActTitleView.setActionTextColor(
-        getResources().getColor(R.color.color_337eff));
+        ContextCompat.getColor(this, R.color.color_337eff));
   }
 
   @Override
