@@ -14,6 +14,7 @@ import com.netease.nimlib.sdk.qchat.enums.QChatRoleOption
 import com.netease.nimlib.sdk.qchat.enums.QChatRoleResource
 import com.netease.nimlib.sdk.qchat.enums.QChatRoleType
 import com.netease.nimlib.sdk.qchat.result.QChatApplyServerJoinResult
+import com.netease.nimlib.sdk.qchat.result.QChatUpdateServerMemberInfoResult
 import com.netease.nimlib.sdk.qchat.result.QChatUpdateServerRoleResult
 import com.netease.yunxin.kit.alog.ALog
 import com.netease.yunxin.kit.corekit.im2.extend.FetchCallback
@@ -449,11 +450,11 @@ object QChatServerRepo {
         accid: String,
         nick: String? = null,
         avatar: String? = null,
-        inform: FetchCallback<Void>
+        inform: FetchCallback<QChatUpdateServerMemberInfoResult>
     ) {
         CoroutineScope(Dispatchers.Main).launch {
             QChatServerProvider.updateServerMember(serverId, accid, nick, avatar).toInform(inform) {
-                null
+                it
             }
         }
     }

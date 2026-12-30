@@ -27,6 +27,7 @@ import java.util.List;
 
 /** 聊天页面底部Emoji表情选择View */
 public class EmojiPickerView extends LinearLayout implements IEmojiCategoryChanged {
+  private static final String TAG = "EmojiPickerView";
 
   private Context context;
   private QChatEmojiLayoutBinding viewBinding;
@@ -76,6 +77,10 @@ public class EmojiPickerView extends LinearLayout implements IEmojiCategoryChang
 
   @Override
   protected void onDetachedFromWindow() {
+    // 延时任务在视图销毁时清空，避免 Handler 队列持有本 View
+    if (uiHandler != null) {
+      uiHandler.removeCallbacksAndMessages(null);
+    }
     super.onDetachedFromWindow();
   }
 
@@ -168,7 +173,7 @@ public class EmojiPickerView extends LinearLayout implements IEmojiCategoryChang
         is.close();
       }
     } catch (IOException e) {
-      e.printStackTrace();
+      ALog.e(TAG, "exception", e);
     }
   }
 

@@ -120,7 +120,8 @@ public class ManagerEditActivity extends BaseActivity {
             });
     viewModel
         .getKickMemberLiveData()
-        .observeForever(
+        .observe(
+            this,
             result -> {
               if (result != null && Boolean.TRUE.equals(result.getData())) {
                 finish();
@@ -134,7 +135,8 @@ public class ManagerEditActivity extends BaseActivity {
             });
     viewModel
         .getUpdateLiveData()
-        .observeForever(
+        .observe(
+            this,
             result -> {
               if (result != null && result.getData()) {
                 Toast.makeText(

@@ -5,6 +5,7 @@
 package com.netease.yunxin.kit.qchatkit.ui.message.emoji;
 
 import android.content.res.AssetManager;
+import com.netease.yunxin.kit.alog.ALog;
 import com.netease.yunxin.kit.common.utils.FileUtils;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -82,7 +83,7 @@ public class StickerManager {
             }
           });
     } catch (IOException e) {
-      e.printStackTrace();
+      ALog.e(TAG, "exception", e);
     }
   }
 

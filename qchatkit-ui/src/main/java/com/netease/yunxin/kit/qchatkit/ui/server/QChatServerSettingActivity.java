@@ -15,6 +15,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import com.netease.yunxin.kit.alog.ALog;
 import com.netease.yunxin.kit.common.ui.dialog.ChoiceListener;
 import com.netease.yunxin.kit.common.ui.dialog.CommonChoiceDialog;
@@ -61,7 +62,7 @@ public class QChatServerSettingActivity extends QChatServerCommonBaseActivity {
         .setOnBackIconClickListener(v -> onBackPressed())
         .setActionText(R.string.qchat_save)
         .setLeftText(R.string.qchat_close)
-        .setActionTextColor(getResources().getColor(R.color.color_337eff))
+        .setActionTextColor(ContextCompat.getColor(this, R.color.color_337eff))
         .setActionListener(
             v -> {
               if (!NetworkUtils.isConnected()) {
@@ -80,7 +81,7 @@ public class QChatServerSettingActivity extends QChatServerCommonBaseActivity {
               try {
                 jsonObject.put("topic", topic);
               } catch (JSONException e) {
-                e.printStackTrace();
+                ALog.e(TAG, "exception", e);
               }
               // 更新社区信息
               QChatServerRepo.updateServer(
@@ -212,7 +213,7 @@ public class QChatServerSettingActivity extends QChatServerCommonBaseActivity {
         JSONObject jsonObject = new JSONObject(serverInfo.getCustom());
         binding.edtServerTopic.setText(jsonObject.getString("topic"));
       } catch (JSONException e) {
-        e.printStackTrace();
+        ALog.e(TAG, "exception", e);
       }
     }
   }

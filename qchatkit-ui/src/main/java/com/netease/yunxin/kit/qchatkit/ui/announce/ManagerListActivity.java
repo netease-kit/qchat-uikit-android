@@ -97,7 +97,7 @@ public class ManagerListActivity extends BaseActivity {
         } else {
           Toast.makeText(
                   ManagerListActivity.this,
-                  getString(R.string.qchat_network_error_tip),
+                  getString(R.string.common_network_error),
                   Toast.LENGTH_SHORT)
               .show();
         }
@@ -303,7 +303,7 @@ public class ManagerListActivity extends BaseActivity {
       } else {
         Toast.makeText(
                 ManagerListActivity.this,
-                getString(R.string.qchat_network_error_tip),
+                getString(R.string.common_network_error),
                 Toast.LENGTH_SHORT)
             .show();
       }

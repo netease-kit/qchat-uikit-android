@@ -83,7 +83,8 @@ public class QChatRoleListActivity extends QChatServerCommonBaseActivity {
     binding.rvRoles.setAdapter(rolesAdapter);
     viewModel
         .getRoleListLiveData()
-        .observeForever(
+        .observe(
+            this,
             result -> {
               if (result.getLoadStatus() == LoadStatus.Finish && result.getData() != null) {
                 ServerRoleResult param = result.getData();
@@ -117,7 +118,8 @@ public class QChatRoleListActivity extends QChatServerCommonBaseActivity {
             });
     viewModel
         .getRolePermissionLiveData()
-        .observeForever(
+        .observe(
+            this,
             result -> {
               if (result.getLoadStatus() == LoadStatus.Success && result.getData() != null) {
                 boolean hasPermission = result.getData();

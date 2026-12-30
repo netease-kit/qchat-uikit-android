@@ -16,6 +16,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import com.netease.yunxin.kit.common.ui.utils.ToastX;
 import com.netease.yunxin.kit.common.utils.NetworkUtils;
 import com.netease.yunxin.kit.qchatkit.repo.QChatRoleRepo;
@@ -122,7 +123,7 @@ public class QChatRoleSettingActivity extends QChatServerCommonBaseActivity {
       binding
           .title
           .setActionText(R.string.qchat_save)
-          .setActionTextColor(getResources().getColor(R.color.color_337eff))
+          .setActionTextColor(ContextCompat.getColor(this, R.color.color_337eff))
           .setActionListener(
               v -> {
                 if (!NetworkUtils.isConnected()) {

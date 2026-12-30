@@ -23,7 +23,7 @@ android {
         minSdk = 24
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
-        buildConfigField("String", "versionName", "\"10.0.0\"")
+        buildConfigField("String", "versionName", "\"10.1.0\"")
     }
 
 //    buildTypes {
@@ -43,7 +43,13 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4")
     implementation("com.google.android.material:material:1.5.0")
-    api("com.netease.yunxin.kit.core:corekit-im2:1.7.0")
-    api("com.netease.nimlib:qchat:10.9.45")
+    implementation("com.netease.yunxin.kit:alog:1.1.1")
+    api("com.netease.yunxin.kit.core:corekit-im2:1.18.0")
+    api("com.netease.yunxin.kit.common:common:1.13.0")
+    api("com.netease.yunxin.kit.common:common-media:0.0.5")
+    api("com.netease.nimlib:basesdk:10.11.20")
+    api("com.netease.nimlib:lucene:10.11.20")
+    api("com.netease.nimlib:push:10.11.20")
+    api("com.netease.nimlib:qchat:10.11.20")
 }
 

@@ -97,7 +97,7 @@ public class ServerMemberListActivity extends BaseActivity {
         } else {
           Toast.makeText(
                   ServerMemberListActivity.this,
-                  getString(R.string.qchat_network_error_tip),
+                  getString(R.string.common_network_error),
                   Toast.LENGTH_SHORT)
               .show();
         }
@@ -315,7 +315,7 @@ public class ServerMemberListActivity extends BaseActivity {
       } else {
         Toast.makeText(
                 ServerMemberListActivity.this,
-                getString(R.string.qchat_network_error_tip),
+                getString(R.string.common_network_error),
                 Toast.LENGTH_SHORT)
             .show();
       }

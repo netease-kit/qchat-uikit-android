@@ -9,6 +9,7 @@ package com.netease.yunxin.kit.qchatkit.repo.model
 import android.text.TextUtils
 import com.netease.nimlib.sdk.qchat.model.QChatMessage
 import com.netease.nimlib.sdk.qchat.model.QChatMsgUpdateInfo
+import com.netease.yunxin.kit.alog.ALog
 import com.netease.yunxin.kit.qchatkit.QChatMsgConstants
 import com.netease.yunxin.kit.qchatkit.utils.MessageRevokeHelper
 import java.io.Serializable
@@ -16,6 +17,7 @@ import org.json.JSONException
 import org.json.JSONObject
 
 class QChatMessageInfo(val message: QChatMessage) : QChatMessage by message, Serializable {
+    private val TAG = "QChatMessageInfo"
 
     var isRevoke = false
     var revokeText = ""
@@ -69,7 +71,7 @@ class QChatMessageInfo(val message: QChatMessage) : QChatMessage by message, Ser
                     revokeText = MessageRevokeHelper.getContent(msgIdServer) ?: ""
                 }
             } catch (e: JSONException) {
-                e.printStackTrace()
+                ALog.e(TAG, "exception", e)
             }
         }
     }

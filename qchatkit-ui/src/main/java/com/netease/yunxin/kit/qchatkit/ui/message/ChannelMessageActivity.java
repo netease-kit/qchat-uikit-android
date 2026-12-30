@@ -90,7 +90,8 @@ public class ChannelMessageActivity extends QChatChannelBaseActivity {
     viewModel = new ViewModelProvider(this).get(ChannelMessageViewModel.class);
     viewModel
         .getChannelNotifyLiveData()
-        .observeForever(
+        .observe(
+            this,
             result -> {
               if (result.getType() == FetchResult.FetchType.Remove) {
                 ALog.d(TAG, "ChannelLiveData", "Remove");
@@ -101,7 +102,8 @@ public class ChannelMessageActivity extends QChatChannelBaseActivity {
     //监听话题信息变化
     viewModel
         .getChannelInfoLiveData()
-        .observeForever(
+        .observe(
+            this,
             result -> {
               if (result.getLoadStatus() == LoadStatus.Success && result.getData() != null) {
                 channelInfo = result.getData();
@@ -115,7 +117,8 @@ public class ChannelMessageActivity extends QChatChannelBaseActivity {
     // 监听服务器信息变化
     viewModel
         .getServerUpdateLiveData()
-        .observeForever(
+        .observe(
+            this,
             result -> {
               if (result.getLoadStatus() == LoadStatus.Success && result.getData() != null) {
                 serverInfo = result.getData();

@@ -174,7 +174,7 @@ public class MessageUtil {
           mUrl = "http://" + mUrl;
         }
       } catch (Exception e) {
-        e.printStackTrace();
+        ALog.e(TAG, "exception", e);
       }
     }
   }
@@ -276,7 +276,7 @@ public class MessageUtil {
         message.setRevoke(isRevoke);
         return isRevoke;
       } catch (JSONException e) {
-        e.printStackTrace();
+        ALog.e(TAG, "exception", e);
       }
     }
     return false;
@@ -293,7 +293,7 @@ public class MessageUtil {
         MessageRevokeHelper.recordContent(message.getMsgIdServer(), message.getContent());
       }
     } catch (Exception e) {
-      e.printStackTrace();
+      ALog.e(TAG, "exception", e);
     }
     updateParam.setExtension(extJson.toString());
 

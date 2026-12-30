@@ -16,6 +16,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.netease.yunxin.kit.alog.ALog;
 import com.netease.yunxin.kit.common.ui.dialog.ChoiceListener;
@@ -63,7 +64,7 @@ public class QChatBlackWhiteActivity extends CommonListActivity {
     changeStatusBarColor(R.color.color_white);
     viewBinding.commonActTitleView.setActionText(R.string.qchat_edit);
     viewBinding.commonActTitleView.setActionTextColor(
-        getResources().getColor(R.color.color_337eff));
+        ContextCompat.getColor(this, R.color.color_337eff));
   }
 
   @Override
