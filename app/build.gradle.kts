@@ -55,15 +55,16 @@ dependencies {
     implementation("androidx.multidex:multidex:2.0.1")
     //local module code
     implementation(project(":qchatkit-ui"))
+    implementation("com.netease.yunxin.kit:alog:1.1.1")
     // 修改为源码依赖
-    implementation("com.netease.yunxin.kit.contact:contactkit-ui:10.8.2")
-    implementation("com.netease.yunxin.kit.conversation:conversationkit-ui:10.8.2")
-    implementation("com.netease.yunxin.kit.team:teamkit-ui:10.8.2")
-    implementation("com.netease.yunxin.kit.chat:chatkit-ui:10.8.2")
-    implementation("com.netease.yunxin.kit.locationkit:locationkit:10.8.2")
-    implementation("com.netease.yunxin.kit.call:call-ui:3.5.0")
-    implementation("com.netease.nimlib:avsignalling:10.9.45") //NIM信令
-    implementation("com.netease.nimlib:basesdk:10.9.45") //NIM SDK
+    implementation("com.netease.yunxin.kit.contact:contactkit-ui:10.9.70")
+    implementation("com.netease.yunxin.kit.conversation:conversationkit-ui:10.9.70")
+    implementation("com.netease.yunxin.kit.team:teamkit-ui:10.9.70")
+    implementation("com.netease.yunxin.kit.chat:chatkit-ui:10.9.70")
+    implementation("com.netease.yunxin.kit.locationkit:locationkit:10.9.70")
+    implementation("com.netease.yunxin.kit.call:call-ui:4.8.9")
+    implementation("com.netease.nimlib:avsignalling:10.11.20") //NIM信令
+    implementation("com.netease.nimlib:basesdk:10.11.20") //NIM SDK
     implementation("com.airbnb.android:lottie:5.0.3")
     implementation("com.github.bumptech.glide:glide:4.13.1")
     implementation("com.squareup.retrofit2:retrofit:2.9.0")

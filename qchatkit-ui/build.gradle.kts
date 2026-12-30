@@ -42,7 +42,8 @@ android {
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
     api(project(":qchatkit"))
-    api("com.netease.yunxin.kit.common:common-ui:1.12.0")
+    implementation("com.netease.yunxin.kit:alog:1.1.1")
+    api("com.netease.yunxin.kit.common:common-ui:1.13.0")
     api("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.21")
     implementation("androidx.appcompat:appcompat:1.4.2") 
     implementation("com.google.android.material:material:1.5.0") 
